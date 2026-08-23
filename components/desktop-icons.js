@@ -45,6 +45,18 @@ function DesktopIcons() {
           <p id="desktop-p-two">RED</p>
         </div>
       </a>
+      <br />
+      <a target="_blank" href="https://kay0218.github.io/book-proj-1/" rel="noreferrer">
+        <div className="icon-two">
+          <img
+            id="desktop-icons"
+            src="../../images/red-icon.png"
+            alt="icon for my book project"
+          />
+          <br />
+          <p id="desktop-p-three">Your Year <br /> Book</p>
+        </div>
+      </a>
     </div>
   );
 }
