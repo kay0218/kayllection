@@ -1,3 +1,5 @@
+// This file was created using Claude
+
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
@@ -17,7 +19,7 @@ const planets = [
 
 export default function SolarSystem() {
   const canvasRef = useRef(null);
-  const speedRef = useRef(1);
+  const speedRef = useRef(0.5);
   const pausedRef = useRef(false);
   const [paused, setPaused] = useState(false);
 
@@ -99,26 +101,24 @@ export default function SolarSystem() {
 
   return (
     <div id='solarHome'>
-        <p>check3</p>
       <header>
-        <p>check4</p>
-        <h1>Solar system</h1>
-        <button onClick={togglePause}>{paused ? 'Play' : 'Pause'}</button>
-        <label>
+        <h1>Welcome to Kay's world!</h1>
+        <button className='headerOptions' onClick={togglePause}> 
+            {paused ? 'Play' : 'Pause'}
+        </button>
+        {/* <label>
           Speed{' '}
           <input
             type="range"
             min="0"
             max="5"
             step="0.1"
-            defaultValue="1"
+            defaultValue="0.5"
             onChange={(e) => (speedRef.current = Number(e.target.value))}
           />
-        </label>
+        </label> */}
       </header>
-      <p>check1</p>
-      <canvas ref={canvasRef} style={{ flex: 1, minHeight: 0, width: '100%' }} aria-label="Planets orbiting the Sun" />
-      <p>check2</p>
+      <canvas ref={canvasRef}  aria-label="Planets orbiting the Sun" />
     </div>
   );
 }

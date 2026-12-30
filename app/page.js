@@ -16,8 +16,8 @@ export default function Home() {
         <SolarSystem />
       {/* </canvas> */}
       {/* <DesktopIcons />
-      <KayLogo />
-      <Nav /> */}
+      <KayLogo /> */}
+      <Nav /> 
     </div>
   );
 }
