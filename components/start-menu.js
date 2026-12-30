@@ -21,6 +21,36 @@ export default function BasicMenu() {
             >
               <Menu.Arrow />
 
+              <a
+                href="https://kay0218.github.io/book-proj-1/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <Menu.Item className="menuitem" onSelect={() => {}}>
+                  <img
+                    id="icons"
+                    src="../../images/red-icon.png"
+                    alt="icon for my book project"
+                  />
+                  Your Year Book
+                </Menu.Item>
+              </a>
+
+              <a
+                href="https://kay0218.github.io/RED/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <Menu.Item className="menuitem" onSelect={() => {}}>
+                  <img
+                    id="icons"
+                    src="../../images/red-icon.png"
+                    alt="icon for my first webpage"
+                  />
+                  RED
+                </Menu.Item>
+              </a>
+
               <Menu.Item
                 className="menuitem"
                 onSelect={() => console.log("Folder clicked")}
