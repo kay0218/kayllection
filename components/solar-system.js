@@ -123,7 +123,7 @@ export default function SolarSystem() {
   return (
     <div id='solarHome'>
       <header>
-        <h1>Welcome to Kay's world!</h1>
+        <h1>Welcome to my world!</h1>
         <button className='headerOptions' onClick={togglePause}> 
             {paused ? 'Play' : 'Pause'}
         </button>
