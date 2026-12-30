@@ -5,7 +5,7 @@
 import { useEffect, useRef, useState } from 'react';
 import "./css/solar-system.modules.scss"
 
-// distance from Sun, dot size, years for one orbit
+// planet name, 'colour, distance from Sun, dot size, years for one orbit
 const planets = [
   { name: 'Mercury', colour: '#b5b0aa', distance: 40,  size: 3,  years: 0.24 },
   { name: 'Venus',   colour: '#e8c47a', distance: 62,  size: 5,  years: 0.62 },
@@ -30,6 +30,7 @@ export default function SolarSystem() {
     let last = null;
     let frame;
 
+    // stop planet motion on user preferences
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       pausedRef.current = true;
       setPaused(true);
@@ -50,6 +51,25 @@ export default function SolarSystem() {
       ctx.stroke();
     }
 
+     // load the pictures from public/planets/
+     const images = {};
+     for (const name of ['Sun', ...planets.map((p) => p.name)]) {
+       images[name] = new Image();
+       images[name].src = `../../planets/${name.toLowerCase()}.png`;
+     }
+ 
+     // draw a picture, or a coloured dot if it picture has not loaded
+     function body(name, x, y, radius, colour) {
+        const img = images[name];
+        if (!img.complete || !img.naturalWidth) {
+            circle(x, y, radius, colour);
+            return;
+        }
+        const width = radius * 2
+        const height = width * (img.naturalHeight / img.naturalWidth);
+        ctx.drawImage(img, x - width / 2, y - height / 2, width, height);
+     }
+
     function draw(now) {
       const seconds = last === null ? 0 : Math.min((now - last) / 1000, 0.1);
       last = now;
@@ -63,8 +83,9 @@ export default function SolarSystem() {
       const scale = Math.min(w, h) / 580;
       ctx.setTransform(dpr * scale, 0, 0, dpr * scale, (dpr * w) / 2, (dpr * h) / 2);
 
-      circle(0, 0, 20, '#ffcc33'); // the Sun
+      body('Sun', 0, 0, 35, '#ffcc33'); // the Sun 
 
+      // loop through the planets, assign their properties
       for (const p of planets) {
         ring(0, 0, p.distance, '#ffffff22');
 
@@ -72,8 +93,8 @@ export default function SolarSystem() {
         const x = Math.cos(angle) * p.distance;
         const y = Math.sin(angle) * p.distance;
 
-        circle(x, y, p.size, p.colour);
-        if (p.name === 'Saturn') ring(x, y, p.size + 5, p.colour);
+        body(p.name, x, y, p.size, p.colour);
+
 
         if (p.name === 'Earth') {
           const m = -(time / 0.0748) * Math.PI * 2;
@@ -81,7 +102,7 @@ export default function SolarSystem() {
         }
 
         ctx.fillStyle = '#eef1fa';
-        ctx.font = '11px system-ui, sans-serif';
+        ctx.font = '12px "VT323", monospace';
         ctx.fillText(p.name, x + p.size + 3, y - p.size);
       }
 
