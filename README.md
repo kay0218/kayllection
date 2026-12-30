@@ -10,6 +10,7 @@ I code for fun and for myself only. Can't promise things are secure or in best c
 ## Resources 
 - Icons for planets from  [flaticon](https://www.flaticon.com/free-icons/global)
 - Deployed using the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme)
+- Windows 95 icon pack comes from [artage.io](https://artage.io/en/icon-packs/original-windows-95-icons)
 
 ## To Do / Ideas 
 - Folders opens up a dialogue box which includes the icons left behind from prevs vision

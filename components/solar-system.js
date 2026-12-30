@@ -139,7 +139,7 @@ export default function SolarSystem() {
           />
         </label> */}
       </header>
-      <canvas ref={canvasRef}  aria-label="Planets orbiting the Sun" />
+      <canvas ref={canvasRef}  aria-label="Planets orbiting the Sun"/>
     </div>
   );
 }

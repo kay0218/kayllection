@@ -15,8 +15,8 @@ export default function Home() {
       {/* <canvas id="sky" aria-label="Planets orbiting the Sun"> */}
         <SolarSystem />
       {/* </canvas> */}
-      {/* <DesktopIcons />
-      <KayLogo /> */}
+      {/* <DesktopIcons /> */}
+      {/* <KayLogo /> */}
       <Nav /> 
     </div>
   );
